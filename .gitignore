@@ -1,0 +1,13 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Generated project files
+workspace/*
+
+# VS Code
+.vscode/

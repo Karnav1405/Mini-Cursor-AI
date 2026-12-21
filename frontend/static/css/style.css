@@ -1,0 +1,52 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: #f9fafb;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px 40px;
+    border-bottom: 1px solid #374151;
+}
+
+header h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #9ca3af;
+}
+
+main {
+    padding: 60px 40px;
+}
+
+main h2 {
+    margin-bottom: 15px;
+}
+
+main p {
+    color: #9ca3af;
+    line-height: 1.6;
+}
+
+#connection-status {
+    margin-top: 25px;
+    padding: 15px;
+    background: #1f2937;
+    border-radius: 8px;
+    display: inline-block;
+}

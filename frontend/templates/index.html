@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini Cursor AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header>
+            <h1>Mini Cursor AI</h1>
+            <p>Your AI-powered coding assistant</p>
+        </header>
+
+        <main>
+            <h2>Welcome to Mini Cursor AI</h2>
+
+            <p>
+                Build applications, generate code and modify projects
+                using natural language.
+            </p>
+
+            <div id="connection-status">
+                Checking backend connection...
+            </div>
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
