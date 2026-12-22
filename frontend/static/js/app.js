@@ -1,11 +1,9 @@
 
 const input = document.getElementById("user-input");
-
 const sendButton = document.getElementById("send-button");
-
 const chatMessages = document.getElementById("chat-messages");
-
 const statusText = document.getElementById("status");
+
 
 function addMessage(message, type) {
 
@@ -22,8 +20,8 @@ function addMessage(message, type) {
     chatMessages.appendChild(messageElement);
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
-
 }
+
 
 async function sendMessage() {
 
@@ -57,13 +55,48 @@ async function sendMessage() {
 
         const data = await response.json();
 
-        if (!response.ok) {
+        if (!response.ok || data.step === "error") {
             throw new Error(data.content || "Request failed.");
         }
 
-        const result = data.step === "plan"
-            ? "PLAN\n\n" + data.content
-            : data.content;
+        let result = data.content || "";
+
+        // Display file operation results.
+        if (data.results && data.results.length > 0) {
+
+            result += "\n\n--- FILE OPERATIONS ---\n";
+
+            data.results.forEach(action => {
+
+                result += "\n" +
+                    (action.status === "success" ? "SUCCESS: " : "ERROR: ") +
+                    action.message;
+
+                if (action.output) {
+                    result += "\n" + action.output;
+                }
+
+                result += "\n";
+
+            });
+
+        }
+
+        // Display token usage and estimated cost.
+        if (data.usage) {
+
+            result += "\n--- API USAGE ---\n";
+
+            result += "Input tokens: " +
+                data.usage.input_tokens + "\n";
+
+            result += "Output tokens: " +
+                data.usage.output_tokens + "\n";
+
+            result += "Estimated cost: $" +
+                data.usage.estimated_cost_usd;
+
+        }
 
         addMessage(result, "ai");
 
@@ -71,10 +104,7 @@ async function sendMessage() {
 
     } catch (error) {
 
-        addMessage(
-            "Error: " + error.message,
-            "ai"
-        );
+        addMessage("Error: " + error.message, "ai");
 
         statusText.textContent = "Something went wrong.";
 
@@ -85,10 +115,11 @@ async function sendMessage() {
         input.focus();
 
     }
-
 }
 
+
 sendButton.addEventListener("click", sendMessage);
+
 
 input.addEventListener("keydown", function(event) {
 
