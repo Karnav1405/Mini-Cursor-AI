@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -12,41 +13,108 @@ body {
 }
 
 .app-container {
-    width: 100%;
     min-height: 100vh;
 }
 
 header {
-    padding: 25px 40px;
+    padding: 22px 35px;
     border-bottom: 1px solid #374151;
 }
 
 header h1 {
-    font-size: 25px;
-    margin-bottom: 8px;
+    font-size: 24px;
+    margin-bottom: 7px;
 }
 
 header p {
     color: #9ca3af;
 }
 
-main {
-    padding: 60px 40px;
+.chat-container {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 20px;
 }
 
-main h2 {
-    margin-bottom: 15px;
+.welcome {
+    text-align: center;
+    margin-bottom: 35px;
 }
 
-main p {
+.welcome h2 {
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+
+.welcome p {
     color: #9ca3af;
-    line-height: 1.6;
 }
 
-#connection-status {
-    margin-top: 25px;
-    padding: 15px;
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.message {
+    padding: 16px;
+    border-radius: 10px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.user-message {
+    background: #263449;
+    align-self: flex-end;
+    max-width: 85%;
+}
+
+.ai-message {
     background: #1f2937;
-    border-radius: 8px;
-    display: inline-block;
+    border: 1px solid #374151;
+    width: 100%;
+}
+
+.input-container {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+textarea {
+    width: 100%;
+    background: transparent;
+    color: white;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+button {
+    margin-top: 12px;
+    padding: 11px 25px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#status {
+    margin-top: 15px;
+    color: #9ca3af;
+    font-size: 13px;
 }

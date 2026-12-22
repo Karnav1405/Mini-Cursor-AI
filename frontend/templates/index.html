@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,17 +21,37 @@
             <p>Your AI-powered coding assistant</p>
         </header>
 
-        <main>
-            <h2>Welcome to Mini Cursor AI</h2>
+        <main class="chat-container">
 
-            <p>
-                Build applications, generate code and modify projects
-                using natural language.
-            </p>
+            <div class="welcome">
+                <h2>What do you want to build?</h2>
 
-            <div id="connection-status">
-                Checking backend connection...
+                <p>
+                    Describe your application or ask the AI
+                    to help you with your code.
+                </p>
             </div>
+
+            <div id="chat-messages" class="chat-messages">
+
+            </div>
+
+            <div class="input-container">
+
+                <textarea
+                    id="user-input"
+                    placeholder="Describe what you want to build..."
+                    rows="3">
+                </textarea>
+
+                <button id="send-button">
+                    Send
+                </button>
+
+            </div>
+
+            <p id="status"></p>
+
         </main>
 
     </div>
