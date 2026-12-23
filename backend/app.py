@@ -1,16 +1,26 @@
 
-from flask import Flask, jsonify, render_template, request
+from flask import (
+    Flask,
+    jsonify,
+    render_template,
+    request,
+    send_file,
+    url_for
+)
+
 from pathlib import Path
 from dotenv import load_dotenv
-import os
 
 from agent import run_agent
+from preview import get_project_entry, get_preview_file
+
 
 # Project root directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Load environment variables
 load_dotenv(BASE_DIR / ".env")
+
 
 # Initialize Flask
 app = Flask(
@@ -19,10 +29,13 @@ app = Flask(
     static_folder=str(BASE_DIR / "frontend" / "static")
 )
 
+
 # Home route
 @app.route("/")
 def home():
+
     return render_template("index.html")
+
 
 # Backend connection test
 @app.route("/api/health")
@@ -32,6 +45,7 @@ def health():
         "status": "success",
         "message": "Mini Cursor AI backend is running!"
     })
+
 
 # AI Agent endpoint
 @app.route("/api/chat", methods=["POST"])
@@ -52,6 +66,69 @@ def chat():
     result = run_agent(user_message)
 
     return jsonify(result)
+
+
+# Preview project API
+@app.route("/api/preview", methods=["POST"])
+def preview_project():
+
+    data = request.get_json(silent=True) or {}
+
+    project_path = data.get("project", "")
+
+    try:
+
+        project_dir = get_project_entry(project_path)
+
+        # Generate the URL for the project's index.html
+        if project_path.strip().replace("\\", "/") == ".":
+            relative_path = "index.html"
+        else:
+            relative_path = (
+                project_path.strip().replace("\\", "/")
+                + "/index.html"
+            )
+
+        preview_url = url_for(
+            "preview_file",
+            relative_path=relative_path
+        )
+
+        return jsonify({
+            "status": "success",
+            "message": "Project is ready for preview.",
+            "project": project_path,
+            "preview_url": preview_url
+        })
+
+    except Exception as error:
+
+        return jsonify({
+            "status": "error",
+            "message": str(error)
+        }), 400
+
+
+# Serve generated project files
+@app.route("/preview/<path:relative_path>")
+def preview_file(relative_path):
+
+    try:
+
+        file_path = get_preview_file(relative_path)
+
+        return send_file(
+            file_path,
+            conditional=True
+        )
+
+    except Exception:
+
+        return jsonify({
+            "status": "error",
+            "message": "Preview file not found or access denied."
+        }), 404
+
 
 if __name__ == "__main__":
 

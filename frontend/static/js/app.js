@@ -4,7 +4,16 @@ const sendButton = document.getElementById("send-button");
 const chatMessages = document.getElementById("chat-messages");
 const statusText = document.getElementById("status");
 
+// Preview elements
+const previewPanel = document.getElementById("preview-panel");
+const previewFrame = document.getElementById("preview-frame");
+const previewProjectName = document.getElementById("preview-project-name");
+const refreshPreviewButton = document.getElementById("refresh-preview");
 
+let currentPreviewUrl = null;
+
+
+// Display chat messages
 function addMessage(message, type) {
 
     const messageElement = document.createElement("div");
@@ -23,6 +32,108 @@ function addMessage(message, type) {
 }
 
 
+// Find the project folder from AI file actions
+function getProjectFromActions(actions, results) {
+
+    if (!Array.isArray(actions) || !Array.isArray(results)) {
+        return null;
+    }
+
+    for (let i = 0; i < actions.length; i++) {
+
+        const action = actions[i];
+        const result = results[i];
+
+        if (!action || !action.input || !result) {
+            continue;
+        }
+
+        if (result.status !== "success") {
+            continue;
+        }
+
+        if (
+            action.function !== "create_file" &&
+            action.function !== "write_file"
+        ) {
+            continue;
+        }
+
+        const filePath = action.input.path;
+
+        if (typeof filePath !== "string") {
+            continue;
+        }
+
+        const normalizedPath = filePath.replace(/\\/g, "/");
+        const parts = normalizedPath.split("/").filter(Boolean);
+
+        if (parts.length > 1) {
+            return parts.slice(0, -1).join("/");
+        }
+
+        // The index.html is directly inside workspace.
+        return ".";
+    }
+
+    return null;
+}
+
+
+// Request and display a project preview
+async function previewProject(projectPath) {
+
+    statusText.textContent = "Preparing browser preview...";
+
+    try {
+
+        const response = await fetch("/api/preview", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                project: projectPath
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "success") {
+            throw new Error(data.message || "Could not load preview.");
+        }
+
+        currentPreviewUrl = data.preview_url;
+
+        previewProjectName.textContent = projectPath;
+
+        previewFrame.src = currentPreviewUrl;
+
+        previewPanel.hidden = false;
+
+        statusText.textContent = "Project preview is ready.";
+
+        // Bring the preview into view.
+        previewPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } catch (error) {
+
+        statusText.textContent =
+            "Files created, but preview could not be opened: " +
+            error.message;
+
+    }
+}
+
+
+// Send message to AI Agent
 async function sendMessage() {
 
     const message = input.value.trim();
@@ -102,6 +213,16 @@ async function sendMessage() {
 
         statusText.textContent = "Response received.";
 
+        // Automatically detect and preview the generated project.
+        const projectPath = getProjectFromActions(
+            data.actions,
+            data.results
+        );
+
+        if (projectPath !== null) {
+            await previewProject(projectPath);
+        }
+
     } catch (error) {
 
         addMessage("Error: " + error.message, "ai");
@@ -118,9 +239,25 @@ async function sendMessage() {
 }
 
 
+// Refresh the current preview
+refreshPreviewButton.addEventListener("click", function() {
+
+    if (currentPreviewUrl) {
+
+        previewFrame.src = currentPreviewUrl;
+
+        statusText.textContent = "Refreshing preview...";
+
+    }
+
+});
+
+
+// Send button
 sendButton.addEventListener("click", sendMessage);
 
 
+// Enter key to send message
 input.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter" && !event.shiftKey) {

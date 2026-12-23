@@ -21,36 +21,75 @@
             <p>Your AI-powered coding assistant</p>
         </header>
 
-        <main class="chat-container">
+        <main class="main-container">
 
-            <div class="welcome">
-                <h2>What do you want to build?</h2>
+            <!-- Chat Section -->
+            <section class="chat-container">
 
-                <p>
-                    Describe your application or ask the AI
-                    to help you with your code.
+                <div class="welcome">
+                    <h2>What do you want to build?</h2>
+
+                    <p>
+                        Describe your application or ask the AI
+                        to help you with your code.
+                    </p>
+                </div>
+
+                <div id="chat-messages" class="chat-messages">
+                </div>
+
+                <div class="input-container">
+
+                    <textarea
+                        id="user-input"
+                        placeholder="Describe what you want to build..."
+                        rows="3">
+                    </textarea>
+
+                    <button id="send-button">
+                        Send
+                    </button>
+
+                </div>
+
+                <p id="status"></p>
+
+            </section>
+
+
+            <!-- Browser Preview Section -->
+            <section id="preview-panel" class="preview-panel" hidden>
+
+                <div class="preview-header">
+
+                    <div>
+                        <h2>Live Preview</h2>
+                        <p id="preview-project-name">
+                            Your generated application
+                        </p>
+                    </div>
+
+                    <button id="refresh-preview" type="button">
+                        Refresh Preview
+                    </button>
+
+                </div>
+
+                <div class="preview-frame-container">
+
+                    <iframe
+                        id="preview-frame"
+                        title="Generated application preview"
+                        sandbox="allow-scripts allow-forms allow-modals allow-same-origin">
+                    </iframe>
+
+                </div>
+
+                <p class="preview-note">
+                    Preview runs locally from your workspace folder.
                 </p>
-            </div>
 
-            <div id="chat-messages" class="chat-messages">
-
-            </div>
-
-            <div class="input-container">
-
-                <textarea
-                    id="user-input"
-                    placeholder="Describe what you want to build..."
-                    rows="3">
-                </textarea>
-
-                <button id="send-button">
-                    Send
-                </button>
-
-            </div>
-
-            <p id="status"></p>
+            </section>
 
         </main>
 
