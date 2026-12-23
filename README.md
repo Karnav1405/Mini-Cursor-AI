@@ -1,405 +1,371 @@
-# Mini Cursor AI
+# ⚡ Mini Cursor AI
 
-**A lightweight AI-powered coding assistant that turns natural-language instructions into working project files.**
+<h3 align="center">Your AI-powered coding assistant. Built from scratch.</h3>
 
-Mini Cursor AI is a standalone AI coding assistant inspired by tools like Cursor. It allows users to describe an application they want to build, and the AI agent generates or modifies the required project files automatically.
+<p align="center">
+  Turn natural-language instructions into code, create projects, and modify existing applications with the power of AI.
+</p>
 
-Built using Python, Flask, and the OpenAI API, the application combines LLM-based code generation with custom-built agent tools for file management and project editing.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Flask-Backend-black?style=for-the-badge&logo=flask&logoColor=white" />
+  <img src="https://img.shields.io/badge/OpenAI-API-412991?style=for-the-badge&logo=openai&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaScript-Frontend-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+</p>
 
----
-
-## Overview
-
-The idea behind Mini Cursor AI is simple:
-
-Instead of manually creating files and writing code, users can describe what they want in natural language.
-
-For example:
-
-> "Build a TODO application with a modern dark theme."
-
-The AI processes the request, determines which files need to be created or modified, and returns structured actions. The Python backend executes those actions and updates the project.
-
-Users can then request additional changes:
-
-> "Change the theme to green and make the interface more modern."
-
-The agent uses the existing project context to make relevant modifications rather than starting from scratch.
-
-## Key Features
-
-- **Natural Language to Code:** Describe an application in plain English and let the AI generate the required code.
-- **AI Agent Architecture:** Uses an LLM-powered agent with custom Python tools to perform project-related tasks.
-- **Automated File Management:** Create, read, write, edit, and list project files.
-- **Context-Aware Editing:** Provides existing project files as context to help the AI understand and modify an application.
-- **Project Explorer:** Browse available projects and their file structures through the interface.
-- **Project Selection:** Switch between projects using the project selector.
-- **Live Browser Preview:** Preview generated web applications directly in the browser.
-- **Iterative Development:** Give follow-up instructions to improve or modify existing applications.
-- **Local Development Environment:** Generated projects are stored locally in the workspace directory.
+<p align="center">
+  <a href="#-overview">Overview</a> •
+  <a href="#-features">Features</a> •
+  <a href="#-how-it-works">How It Works</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-installation">Installation</a>
+</p>
 
 ---
 
-## Tech Stack
+## ✨ Overview
 
-| Technology | Purpose |
+**Mini Cursor AI** is a standalone AI-powered coding assistant inspired by modern AI development environments like Cursor.
+
+The idea is simple: describe what you want to build, and let the AI handle the code generation and file operations.
+
+Instead of manually creating files and writing code, you can simply tell the assistant:
+
+> "Build a modern TODO application with a dark theme."
+
+The AI interprets your request, generates structured actions, and uses custom Python tools to create the required files.
+
+Need a change?
+
+> "Change the theme to green and improve the interface."
+
+The agent can understand the existing project context and modify the relevant files.
+
+**The goal:** Explore how Large Language Models, custom tools, and agent-based workflows can work together to create a practical AI coding assistant.
+
+---
+
+## 🚀 Features
+
+| Feature | Description |
 |---|---|
-| Python | Core backend and agent logic |
-| Flask | Backend web framework and API routes |
-| OpenAI API | LLM integration and code generation |
-| OpenAI Python SDK | Communicating with the language model |
-| HTML5 | Frontend structure |
-| CSS3 | Interface styling |
-| JavaScript | Frontend interactions and API communication |
-| python-dotenv | Environment variable management |
-| Git & GitHub | Version control and project hosting |
+| 💬 Natural Language Coding | Build applications using plain-English instructions. |
+| 🧠 AI Agent | Connects the LLM with custom Python tools. |
+| 📁 Automated File Management | Create, read, write, edit, and list project files. |
+| 🔄 Intelligent Editing | Modify existing projects using their current context. |
+| 🗂️ Project Explorer | Browse project folders and files. |
+| 🎯 Project Selection | Switch between different generated projects. |
+| 🌐 Browser Preview | Preview generated web applications locally. |
+| ⚙️ Iterative Development | Improve applications through follow-up prompts. |
 
 ---
 
-## Architecture
+## 🖥️ How It Works
 
-Mini Cursor AI follows a simple client-server architecture with an AI agent and a custom tool-execution layer.
+The application follows a simple workflow:
 
 ```text
-              USER
-                |
-                v
-        FRONTEND INTERFACE
-         HTML / CSS / JS
-                |
-                v
-          FLASK BACKEND
-                |
-                v
+       YOUR INSTRUCTION
+               |
+               v
+        FRONTEND (JS)
+               |
+               v
+        FLASK BACKEND
+               |
+               v
            AI AGENT
-                |
-                v
+               |
+               v
           OPENAI API
-                |
-                v
-       STRUCTURED JSON RESPONSE
-                |
-                v
-       PYTHON ACTION EXECUTOR
-                |
-        +-------+-------+
-        |       |       |
-        v       v       v
-      Create  Read    Edit
-      Files   Files   Files
-        |       |       |
-        +-------+-------+
-                |
-                v
+               |
+               v
+        STRUCTURED JSON
+               |
+               v
+       PYTHON ACTION TOOLS
+               |
+        +------+------+
+        |      |      |
+      CREATE  READ   EDIT
+        |      |      |
+        +------+------+
+               |
+               v
         LOCAL WORKSPACE
-                |
-                v
-         BROWSER PREVIEW
+               |
+               v
+        BROWSER PREVIEW
 ```
 
-### How It Works
+### Example workflow
 
-1. The user enters a natural-language instruction through the frontend.
-2. JavaScript sends the request to the Flask backend.
-3. The backend passes the instruction and relevant project context to the AI agent.
-4. The agent communicates with the OpenAI API using `chat.completions.create()`.
-5. The model returns a structured JSON response containing the required actions.
-6. Python parses the response and executes the corresponding file-management tools.
-7. The frontend refreshes the project explorer and browser preview.
+**01 — Describe**
+
+```text
+Build a responsive TODO application
+with a modern dark theme.
+```
+
+**02 — Generate**
+
+The AI determines which files need to be created and returns structured actions.
+
+**03 — Execute**
+
+Python executes the corresponding file-management operations.
+
+**04 — Preview**
+
+Open the generated application in the browser.
+
+**05 — Improve**
+
+Give additional instructions to modify the existing application.
 
 ---
 
-## Understanding the AI Implementation
+## 🧠 The AI Implementation
 
-One of the main learning objectives behind this project was understanding how to integrate an LLM into a practical application and how to build a basic AI agent around it.
+This project was built to explore practical LLM integration and the fundamentals of AI agents.
 
-### 1. OpenAI API Integration
+### 01. OpenAI API Integration
 
-The project uses the OpenAI Python SDK to communicate with a language model.
-
-The main API method used is:
+The application communicates with a language model using the OpenAI Python SDK.
 
 ```python
 client.chat.completions.create()
 ```
 
-This method sends messages to the model and receives its response.
+The API receives messages containing system instructions, user requests, and relevant project context.
 
-The implementation uses:
+The implementation uses JSON Mode to request structured responses that Python can parse and process.
 
-- **Model:** Configured through environment variables.
-- **Messages:** System instructions and user requests.
-- **JSON Mode:** Requests structured JSON output.
-- **Token Limits:** Controls the maximum response length.
-- **Response Parsing:** Python processes the returned JSON.
-
-### 2. AI Agent
+### 02. Custom AI Agent
 
 The agent is implemented in `backend/agent.py`.
 
-Its main responsibility is to connect the language model with the application's custom tools.
+Its responsibilities include:
 
-The agent:
+- Understanding the user's instruction.
+- Gathering existing project context.
+- Sending the request to the language model.
+- Processing the structured JSON response.
+- Passing the returned actions to the Python executor.
 
-- Receives the user's request.
-- Reads relevant project context.
-- Sends instructions to the language model.
-- Receives structured actions.
-- Passes those actions to the Python execution layer.
+### 03. Custom Python Tools
 
-### 3. Custom Agent Tools
+Rather than allowing the model to directly access the filesystem, the application uses custom Python functions.
 
-The project implements its own file-management tools in Python.
-
-| Tool | Function |
+| Tool | Responsibility |
 |---|---|
-| `create_file` | Creates a new file |
-| `write_file` | Writes content into a file |
-| `read_file` | Reads an existing file |
-| `edit_file` | Modifies existing file content |
-| `list_files` | Lists files in a project |
+| `create_file` | Create new files |
+| `write_file` | Write file content |
+| `read_file` | Read existing files |
+| `edit_file` | Modify existing files |
+| `list_files` | Explore project files |
 
-The model decides which actions are required, while Python performs the actual operations.
+The LLM decides which actions are needed. Python executes them.
 
-**Important:** This implementation uses JSON Mode and a custom Python action dispatcher. It does not use native OpenAI function/tool calling.
+<details>
+<summary><b>How the agent processes an instruction</b></summary>
+
+1. Receive the user's request.
+2. Collect relevant project context, if a project is selected.
+3. Call the OpenAI Chat Completions API.
+4. Receive a structured JSON response.
+5. Parse and validate the response.
+6. Execute the requested actions through Python tools.
+7. Return the results to the frontend.
+
+**Implementation detail:** This is a custom tool-execution architecture using JSON Mode and a Python action dispatcher, not native OpenAI function calling or a continuous autonomous agent loop.
+
+</details>
 
 ---
 
-## Project Structure
+## 🏗️ Architecture
 
 ```text
 Mini-Cursor-AI/
 │
 ├── backend/
-│   ├── app.py
-│   ├── agent.py
-│   ├── file_tools.py
-│   └── preview.py
+│   ├── app.py              # Flask application & API routes
+│   ├── agent.py            # LLM integration & agent logic
+│   ├── file_tools.py       # Custom file-management tools
+│   └── preview.py          # Preview functionality
 │
 ├── frontend/
 │   ├── templates/
-│   │   └── index.html
+│   │   └── index.html      # Main interface
 │   │
 │   └── static/
 │       ├── css/
-│       │   └── style.css
+│       │   └── style.css   # Application styling
 │       │
 │       └── js/
-│           └── app.js
+│           └── app.js      # Frontend interactions
 │
-├── workspace/
-│   ├── stage4-demo/
-│   └── todo-app/
+├── workspace/              # Generated projects
 │
-├── .env
-├── .env.example
+├── .env.example            # Environment template
 ├── .gitignore
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
-
-### Backend
-
-- `app.py` – Flask application, API endpoints, project management, and browser preview routes.
-- `agent.py` – OpenAI API integration, agent instructions, JSON response handling, and action orchestration.
-- `file_tools.py` – File creation, reading, writing, editing, project context, and workspace management.
-- `preview.py` – Preview-related functionality.
-
-### Frontend
-
-- `index.html` – Main application interface.
-- `style.css` – Application styling and layout.
-- `app.js` – Frontend logic, API requests, chat interactions, project selection, and file explorer updates.
-
-### Workspace
-
-The `workspace/` directory stores the applications generated and modified by the AI agent.
 
 ---
 
-## Getting Started
+## 🛠️ Tech Stack
 
-Follow these steps to run Mini Cursor AI locally.
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,flask,html,css,js,git,github,vscode&perline=8" />
+</p>
+
+| Layer | Technologies |
+|---|---|
+| Backend | Python, Flask |
+| AI Integration | OpenAI Python SDK |
+| Frontend | HTML, CSS, JavaScript |
+| Agent Tools | Custom Python functions |
+| Configuration | python-dotenv |
+| Version Control | Git, GitHub |
+
+---
+
+## ⚡ Installation
 
 ### Prerequisites
 
-- Python 3.10 or later
+- Python 3.10+
 - Git
-- An OpenAI API key
-- VS Code (recommended)
+- OpenAI API key
 
-### 1. Clone the Repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/Karnav1405/Mini-Cursor-AI.git
-```
-
-Navigate into the project:
-
-```bash
 cd Mini-Cursor-AI
 ```
 
-### 2. Create a Virtual Environment
+**2. Create a virtual environment**
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows PowerShell:
+Activate it on Windows:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
+**3. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Environment Variables
+**4. Configure environment variables**
 
-Create a `.env` file in the root directory.
-
-Add your configuration:
+Create a `.env` file in the root directory:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
 OPENAI_MODEL=your_supported_model
 ```
 
-Replace the placeholders with your own API key and a model supported by your API account.
+Replace the placeholders with your API credentials and a supported model.
 
-**Security:** Never upload your `.env` file or expose your API key publicly.
-
-### 5. Run the Application
-
-Start the Flask backend:
+**5. Start the application**
 
 ```bash
 python backend/app.py
 ```
 
-Open the application in your browser:
+**6. Open in your browser**
 
 ```text
 http://127.0.0.1:5000
 ```
 
-You can now start building applications using natural-language instructions.
+You're ready to build!
 
 ---
 
-## Example Usage
+## 🔐 Security & Reliability
 
-**Prompt 1: Create a project**
-
-```text
-Build a TODO application with HTML, CSS and JavaScript.
-Use a modern dark theme and make the interface responsive.
-```
-
-**Prompt 2: Modify an existing project**
-
-```text
-Change the application's primary theme to green.
-Keep the existing functionality unchanged.
-```
-
-**Prompt 3: Improve the interface**
-
-```text
-Improve the layout and make the application look more modern.
-Do not remove any existing functionality.
-```
-
-These examples demonstrate how the agent can generate new files and modify an existing project through follow-up instructions.
+- API credentials are stored in environment variables.
+- File paths are validated to restrict operations to the workspace.
+- Restricted files and directories are excluded from file operations.
+- File-size limits help control context and file processing.
+- Structured responses are validated before execution.
+- Backend errors are handled during API and file operations.
 
 ---
 
-## Security and Reliability
+## 📈 Development Roadmap
 
-Some important considerations were included while developing the project:
-
-- **API Key Protection:** Sensitive API credentials are stored in environment variables.
-- **Path Validation:** File operations validate paths to prevent access outside the designated workspace.
-- **Blocked Files and Directories:** Restricted paths are excluded from file operations and project context.
-- **File Size Limits:** Limits help prevent unnecessarily large file reads and context payloads.
-- **Structured Responses:** JSON Mode provides a predictable response format for the custom action executor.
-- **Error Handling:** The backend handles invalid responses and file-operation errors.
-
----
-
-## Current Limitations
-
-Mini Cursor AI is an experimental learning project, not a full replacement for professional AI coding environments.
-
-Current limitations include:
-
-- It does not implement a continuous autonomous agent loop.
-- It uses one model response per user request, followed by Python execution of the returned actions.
-- It does not use native OpenAI function calling.
-- It does not currently provide persistent conversation history.
-- It does not execute arbitrary terminal commands.
-- The browser preview is designed around serving generated project files, rather than providing a complete development runtime.
+| Stage | Description | Status |
+|---|---|---|
+| 01 | Flask application setup | ✅ |
+| 02 | OpenAI API integration | ✅ |
+| 03 | Custom file-management tools | ✅ |
+| 04 | Project execution & browser preview | ✅ |
+| 05 | Intelligent editing of existing projects | ✅ |
+| 06.1 | Project explorer & project selection | ✅ |
+| 06.2 | Conversation history & context | 🔜 |
+| 06.3 | Automatic error detection & debugging | 🔜 |
+| 06.4 | Advanced IDE interface | 🔜 |
 
 ---
 
-## Development Progress
+## 🎓 What I Learned
 
-| Stage | Implementation |
-|---|---|
-| Stage 1 | Flask application setup |
-| Stage 2 | OpenAI API integration |
-| Stage 3 | Custom file-management tools |
-| Stage 4 | Project execution and browser preview |
-| Stage 5 | Intelligent editing of existing projects |
-| Stage 6.1 | Project explorer and project selection |
+Building Mini Cursor AI helped me explore:
 
----
-
-## Learning Outcomes
-
-Building this project helped me understand several practical concepts in Generative AI and software development:
-
-- Integrating an LLM into a Python application.
-- Understanding the `chat.completions.create()` API.
-- Working with system prompts and message roles.
-- Using JSON Mode for structured model responses.
-- Understanding the fundamentals of AI agents.
+- LLM integration using the OpenAI API.
+- `chat.completions.create()` and message roles.
+- System prompts and structured JSON responses.
+- Fundamentals of AI agent architecture.
 - Connecting LLM outputs to custom Python tools.
-- Implementing file operations through an action executor.
-- Passing existing project context to an LLM.
-- Building REST API endpoints using Flask.
-- Connecting frontend JavaScript with a Python backend.
-- Managing API credentials using environment variables.
-- Using Git and GitHub for version control.
+- Context-aware project editing.
+- Backend development using Flask.
+- Frontend and backend communication.
+- Filesystem operations and basic security.
+- Git and GitHub workflows.
 
 ---
 
-## Future Improvements
+## 🔮 Future Improvements
 
-Potential areas for further development:
-
-- Conversation history and context retention.
-- Error detection and automatic debugging.
-- Improved code editor with file viewing and editing.
+- Persistent conversation history.
+- Automatic debugging and error correction.
+- Interactive code editor.
 - More advanced agent planning and execution.
-- Better project previews and development workflows.
-- Support for additional programming languages and frameworks.
+- Support for additional programming languages.
+- Improved project preview and development experience.
 
 ---
 
-## Author
+## 👨‍💻 Author
 
-**Kumar Arnav**
-
-B.Tech – Computer Science and Engineering  
-Specialization: Artificial Intelligence and Machine Learning
-
-- GitHub: [@Karnav1405](https://github.com/Karnav1405)
-- LinkedIn: [Kumar Arnav](https://www.linkedin.com/in/kumar-arnav-a546ba33)
+<p align="center">
+  <b>Kumar Arnav</b><br/>
+  Computer Science & Engineering | AI & Machine Learning
+  <br/><br/>
+  <a href="https://github.com/Karnav1405">
+    <img src="https://img.shields.io/badge/GitHub-Karnav1405-181717?style=for-the-badge&logo=github" />
+  </a>
+  <a href="https://www.linkedin.com/in/kumar-arnav-a546ba33">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" />
+  </a>
+</p>
 
 ---
 
-*Mini Cursor AI is a personal learning and development project built to explore practical LLM integration, AI agents, and automated coding workflows.*
+<p align="center">
+  <b>Built to learn. Designed to experiment. Powered by AI.</b>
+  <br/>
+  ⭐ If you find this project interesting, consider giving it a star!
+</p>
