@@ -1,101 +1,228 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Mini Cursor AI</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
 </head>
 
 <body>
 
-    <div class="app-container">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
 
-        <header>
-            <h1>Mini Cursor AI</h1>
-            <p>Your AI-powered coding assistant</p>
-        </header>
+            <div>
+                <h1>Mini Cursor AI</h1>
+                <p>Your AI-powered coding workspace</p>
+            </div>
+        </div>
 
-        <main class="main-container">
+        <div class="topbar-status">
+            <span class="status-dot"></span>
+            <span>Local workspace</span>
+        </div>
+    </header>
 
-            <!-- Chat Section -->
-            <section class="chat-container">
 
-                <div class="welcome">
-                    <h2>What do you want to build?</h2>
+    <main class="app-layout">
 
-                    <p>
-                        Describe your application or ask the AI
-                        to help you with your code.
-                    </p>
+        <!-- LEFT SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-heading">
+                <div>
+                    <h2>Explorer</h2>
+                    <p>Manage your projects</p>
                 </div>
+
+                <button
+                    id="refresh-projects"
+                    class="icon-button"
+                    title="Refresh projects"
+                    type="button"
+                >
+                    ↻
+                </button>
+            </div>
+
+
+            <div class="project-selector-container">
+
+                <label for="project-select">
+                    ACTIVE PROJECT
+                </label>
+
+                <select id="project-select">
+                    <option value="">No project selected</option>
+                </select>
+
+                <p id="selected-project-label" class="selected-project-label">
+                    No active project
+                </p>
+
+            </div>
+
+
+            <div class="explorer-heading">
+                <span>FILES</span>
+
+                <button
+                    id="refresh-files"
+                    class="icon-button"
+                    title="Refresh files"
+                    type="button"
+                >
+                    ↻
+                </button>
+            </div>
+
+
+            <div id="file-tree" class="file-tree">
+                <div class="explorer-empty">
+                    Select a project to view its files.
+                </div>
+            </div>
+
+
+            <div class="sidebar-footer">
+                <span class="footer-indicator"></span>
+                Workspace connected
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN WORKSPACE -->
+
+        <section class="main-workspace">
+
+            <div class="workspace-heading">
+                <div>
+                    <h2>AI Assistant</h2>
+                    <p>Describe what you want to build or change.</p>
+                </div>
+            </div>
+
+
+            <section class="chat-section">
 
                 <div id="chat-messages" class="chat-messages">
+
+                    <div class="message assistant-message">
+                        <div class="message-avatar">AI</div>
+
+                        <div class="message-content">
+                            <div class="message-sender">
+                                Mini Cursor AI
+                            </div>
+
+                            <p>
+                                Hello! I can help you create and modify
+                                applications. Select a project or describe
+                                something new you'd like to build.
+                            </p>
+                        </div>
+                    </div>
+
                 </div>
+
 
                 <div class="input-container">
 
                     <textarea
                         id="user-input"
-                        placeholder="Describe what you want to build..."
-                        rows="3">
-                    </textarea>
+                        placeholder="Ask Mini Cursor AI to build something..."
+                        rows="3"
+                    ></textarea>
 
-                    <button id="send-button">
-                        Send
-                    </button>
+                    <div class="input-footer">
+                        <span class="input-hint">
+                            Enter to send · Shift + Enter for a new line
+                        </span>
+
+                        <button id="send-button" type="button">
+                            Send
+                            <span>➤</span>
+                        </button>
+                    </div>
 
                 </div>
 
-                <p id="status"></p>
+
+                <div id="status" class="status">
+                    Ready
+                </div>
 
             </section>
 
 
-            <!-- Browser Preview Section -->
+            <!-- PREVIEW -->
+
             <section id="preview-panel" class="preview-panel" hidden>
 
                 <div class="preview-header">
 
                     <div>
-                        <h2>Live Preview</h2>
+                        <h2>Browser Preview</h2>
+
                         <p id="preview-project-name">
-                            Your generated application
+                            Project preview
                         </p>
                     </div>
 
-                    <button id="refresh-preview" type="button">
-                        Refresh Preview
+                    <button
+                        id="refresh-preview"
+                        class="secondary-button"
+                        type="button"
+                    >
+                        ↻ Refresh Preview
                     </button>
 
                 </div>
 
-                <div class="preview-frame-container">
+
+                <div class="preview-browser">
+
+                    <div class="browser-toolbar">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                        <div class="browser-address">
+                            localhost / preview
+                        </div>
+                    </div>
 
                     <iframe
                         id="preview-frame"
-                        title="Generated application preview"
-                        sandbox="allow-scripts allow-forms allow-modals allow-same-origin">
-                    </iframe>
+                        title="Project Preview"
+                        sandbox="allow-scripts allow-forms allow-modals allow-same-origin"
+                    ></iframe>
 
                 </div>
 
                 <p class="preview-note">
-                    Preview runs locally from your workspace folder.
+                    This preview runs locally from your workspace.
                 </p>
 
             </section>
 
-        </main>
+        </section>
 
-    </div>
+    </main>
 
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    <script
+        src="{{ url_for('static', filename='js/app.js') }}"
+    ></script>
 
 </body>
 </html>
