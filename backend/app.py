@@ -53,17 +53,31 @@ def chat():
 
     data = request.get_json(silent=True) or {}
 
-    user_message = data.get("message", "").strip()
+    user_message = data.get("message", "")
+    project_path = data.get("project")
+
+    if not isinstance(user_message, str):
+        return jsonify({
+            "step": "error",
+            "content": "Invalid message."
+        }), 400
+
+    user_message = user_message.strip()
 
     if not user_message:
-
         return jsonify({
             "step": "error",
             "content": "Please enter a message."
         }), 400
 
-    # Send instruction to AI Agent
-    result = run_agent(user_message)
+    if project_path is not None and not isinstance(project_path, str):
+        return jsonify({
+            "step": "error",
+            "content": "Invalid project path."
+        }), 400
+
+    # Send the instruction and active project to the AI Agent.
+    result = run_agent(user_message, project_path)
 
     return jsonify(result)
 
@@ -76,11 +90,16 @@ def preview_project():
 
     project_path = data.get("project", "")
 
+    if not isinstance(project_path, str):
+        return jsonify({
+            "status": "error",
+            "message": "Invalid project path."
+        }), 400
+
     try:
 
-        project_dir = get_project_entry(project_path)
+        get_project_entry(project_path)
 
-        # Generate the URL for the project's index.html
         if project_path.strip().replace("\\", "/") == ".":
             relative_path = "index.html"
         else:
